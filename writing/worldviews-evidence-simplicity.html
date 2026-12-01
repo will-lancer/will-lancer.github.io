@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Worldviews, Evidence, Disagreement, Simplicity, and Burden | Will Lancer</title>
+    <meta name="description" content="Notes on worldviews, evidence, and simplicity from a Bayesian point of view.">
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("theme");
+          const theme =
+            savedTheme === "light" || savedTheme === "dark"
+              ? savedTheme
+              : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <link rel="preload" href="../fonts/cmunrm.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="../fonts/cmunsx.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="../styles.css?v=2">
+    <link rel="stylesheet" href="../interior.css?v=2">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#323639">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#232427">
+      <link rel="stylesheet" href="../night.css?v=3">
+    <style>
+      .article .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="../index.html">Will Lancer</a>
+        <div class="header-tools">
+          <nav class="site-nav" aria-label="Primary" id="primary-nav">
+            <a href="../index.html">Home</a>
+            <a href="../blog/" aria-current="true">Writing</a>
+            <a href="../papers/">Papers</a>
+            <a href="../learning-artifacts/">Learning</a>
+            <a href="../projects/">Projects</a>
+          </nav>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Toggle color theme"
+          ></button>
+          <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="article-shell">
+      <header class="article-header">
+        <p class="section-label">Writing</p>
+        <h1 class="article-title">Worldviews, Evidence, Disagreement, Simplicity, and Burden</h1>
+        <p class="post-date">December 2026</p>
+      </header>
+
+      <article class="article">
+        <h3>References:</h3>
+        <ul>
+          <li>Oppy, <a href="https://philarchive.org/rec/OPPRAW"><em>Rationality and Worldview</em></a></li>
+          <li>MacKay, <a href="https://www.inference.org.uk/itprnn/book.pdf"><em>Information Theory, Inference, and Learning Algorithms</em></a>, ch. 28</li>
+          <li>Stanford Encyclopedia of Philosophy, <a href="https://plato.stanford.edu/entries/simplicity/"><em>Simplicity</em></a></li>
+        </ul>
+
+        <p>things to discuss:</p>
+        <ul>
+          <li>in some sense, a worldview is "curve-fitting" to the state of the world; you're trying to come up with the simplest model that best explains the data at hand</li>
+          <li>It's not unusual that lots of philosophy is ill-defined and contradictory&mdash;all philosophy is based off of human intuition and seemings, which themselves are ill-defined and contradictory.</li>
+          <li>simplicity is effectively just the number of free parameters in your theory. note by this standard, the standard model is <strong>extremely</strong> ugly.
+            <ul>
+              <li>This is actually a strong intuition I had here! I thought the general structure was quite pretty, but these super specific points were ugly and annoying. This gives some explanation for my aesthetic tastes!</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2>Worldviews</h2>
+        <p>
+          I'll frame things in a Bayesian way here, as it seems more accurate to me. But see
+          <a href="https://philarchive.org/rec/OPPRAW">Oppy</a> for a non-Bayes version. First,
+          I'll give an example of what I mean, and then go into the general theory.
+        </p>
+        <p>
+          Let's say you're walking on the sidewalk and see a 100-dollar bill sitting on the ground.
+          Let $p$ be the proposition that the dollar bill is real. After picking up the bill, you
+          might inspect certain features of it to verify that it's indeed a real Benjamin and not
+          some fake Instagram money-spread-level tender. There are going to be a number of relevant
+          factors in determining the bill's authenticity&mdash;call the collection of these
+          propositions, each one of which can be either true or false, $R$. Your $p$-<em>worldview</em>
+          is a hypothesis $H$ about whether or not the bill is real. It assigns true or false to each
+          of the propositions in the set $R$. Conditioning on the hypothesis will either assign a value
+          of true or false to the proposition $p$, that is, $P(p \, | \, H) = 0$ or $P(p \, | \, H) = 1$.
+        </p>
+        <p>
+          Now to make things general. Let there be a proposition $p$, e.g. $p$ = "Hostile AI takeover
+          will occur". Call a proposition $q$ <em>relevant</em> to $p$ if $P(p \, | \, q) \neq P(p)$&mdash;that
+          is, the update factor coming from $q$ is nontrivial. Let $R$ be the set of all relevant
+          propositions to $p$. A <em>worldview</em> $H$ is a hypothesis that resolves $p$ by assigning
+          true and false values to every proposition in $R$, with "resolves" meaning that
+          $P(p \, | \, H) = 0$ or $P(p \, | \, H) = 1$.
+        </p>
+        <p>
+          Where does evidence come into this? Evidence is stuff you observe that affects your credences
+          in your hypothesis $H$. Formally, evidence is a proposition has a non-trivial effect on the
+          probability of your hypothesis $H$, that is, $P(H \, | \, E) \neq P(H)$. Evidence <em>for</em>
+          a worldview raises its probability, and evidence against lowers its probability.
+        </p>
+        <p>
+          It's clear that not all hypotheses are created equal. For example, if instead of picking the
+          hundred off of the gum-filled streets of New York city, you got a crisp hundred from the bank,
+          you'd be much better off thinking that the crisp hundred is not fake. But why?
+        </p>
+        <p>
+          There are roughly four characteristics that we judge a worldview by to determine its
+          probability: coherence, consistency, simplicity, and explanatory power. These can be chunked
+          in different ways: I'll sort coherence and consistency into "internal" judgement criteria,
+          and simplicity and explanatory power into "comparative" judgement criteria. Since we're
+          fundamentally working from a Bayesian viewpoint, you can also sort the factors into how they
+          affect the probability of your hypothesis, $H$: consistency, coherence, and simplicity
+          generally affect the <em>priors</em>, and simplicity and explanatory power affects the
+          <em>update factors</em>. Note the dual use of simplicity there. Here are some examples of each
+          factor at work to get an intuition for them:
+        </p>
+        <ul>
+          <li>Let's incorrectly assume for a second that the logical problem of evil actually holds&mdash;that is, it's inconsistent to hold that an omniscient, omnipotent, and omnibenevolent god could allow seemingly gratuitous suffering in the world. This would mean that the classical theist viewpoint is inconsistent&mdash;probabilistically, this means that conditioning on the hypothesis $H$ that such a god exists automatically sets $p$ to be false.</li>
+          <li>If you're a naturalist, it's likely more coherent to be a physicalist and a moral anti-realist than it is to be a dualist and moral realist, whereas if you're a theist, it's more coherent to be a dualist and moral realist than a physicalist and an anti-realist. This is a little bit contentious, but you get the idea. Concretely, in probabilistic terms, this means that the <em>coherence</em> (cf. <a href="https://philpapers.org/rec/SHOICT-2">Shogenji</a>, 1998)
+            $$C(A_1, \ldots, A_n) = \frac{P(A_1 \land \cdots \land A_n)}{P(A_1) \cdots P(A_n)}$$
+          </li>
+          <li>is greater than one, whereas an incoherent view is one where $C(A_1, \ldots, A_n) &lt; 1$, where the $A_i$ are propositions. In other words, the conjunction of the propositions is more probable than just the propositions themselves.</li>
+          <li>Simplicity is tricky [write]</li>
+          <li>Explanatory power is less tricky. [write]</li>
+        </ul>
+
+        <p>[talk about internal factors]</p>
+        <p>[make point that internal factors are the starting point here, and don't score you tons of points to begin with]</p>
+        <p>[comparative factors:</p>
+        <ul>
+          <li>introduce them: comparative factors are only to be used when <em>comparing</em> theories. a theory being simple and explanatorily powerful is irrelevant&mdash;all that matters is if it's more simple or more explanatorily powerful than another theory</li>
+          <li>short paragraph about simpleness</li>
+          <li>short paragraph about explanatory power</li>
+          <li>]</li>
+        </ul>
+        <p>[where rational agents can disagree:</p>
+        <ul>
+          <li>para&mdash;oppy formulation: agents disagree because...</li>
+          <li>para&mdash;bayesian formulation: their choice of probability function &rarr; assigning priors and updating differently]</li>
+        </ul>
+        <p>[lip service to aumann's agreement theorem]</p>
+
+        <h2>Simplicity</h2>
+        <p>
+          Simplicity is the intuitive notion that a theory doesn't multiply entities
+          unnecessarily&mdash;that is, a simple theory describes things in the shortest way possible,
+          all things considered. Humans judge simpler theories as superior to complex ones&mdash;our
+          formalizations of complexity and probability agree with this, so this provides at least some
+          justification for preferring simpler theories over complex ones.
+        </p>
+        <p>[fill in digested content from SEP]</p>
+
+        <h3>Bayesian formalism</h3>
+        <p>[todo]</p>
+
+        <h4>Intuition and curve-fitting example</h4>
+        <p>
+          In the Bayesian formalism, simplicity appears through the priors and in the update factors.
+          Simple priors are deemed as more likely, all things being equal. This statement allows a
+          leakage of controversy, because simplicity is an intuitive notion, and people can view the
+          same hypothesis in different lights. For example, a limitless mind intuitively sounds quite
+          simple to classical theists, but to the rationalist followers of Kolmogorov it sounds wildly
+          complex. But usually we can get to some sort of agreement here. Even if we don't, the main
+          advantage simpler theories has actually isn't in the priors, but in the update factors.
+        </p>
+        <p>
+          The reason why simpler theories have larger update factors is because their probability is
+          concentrated on a smaller area in parameter space compared to more complex theories. The way
+          you can think of this is by saying that: simpler theories predict fewer things, more strongly.
+          Thus if you observe some data allowed for by both a simple hypothesis $H_1$ and a complex
+          hypothesis $H_2$, then all things being equal, the weight
+          $$ \frac{P(D \, | \, H_1)}{P(D \, | \, H_2)} > 1,$$
+          thus showing that the simpler theory dominates. In lots of cases, the simpler theory actually
+          majorly dominates over the more complex one,
+          $$ \frac{P(D \, | \, H_1)}{P(D \, | \, H_2)} \gg 1.$$
+          As a concrete example, suppose you're comparing two theories for the integer progression below:
+          $$ -7, -3, 1, 5, 9, \ldots .$$
+          One theory is that this is an arithmetic progression, where the output is given by
+          $f(n) = 4n - 7$. This, notably, has two free parameters: the slope and the intercept. But you
+          could also consider the model $g(n) = n^5 - 10n^4 + 35n^3 - 50n^2 + 28n - 7.$ This also fits
+          the data for $n = 0, \ldots, 4$, and on $n = 5$ predicts $g(5) = 133$. This theory has five
+          free parameters. It also is just obviously not correct. But let's formalize this to show that
+          Bayesian probability prefers the simpler theory over this one.
+        </p>
+        <p>
+          Let $\mathcal{P}_n(\mathbb{Z})$ be the space of all $n^{\rm th}$-degree polynomials over the
+          integers. Let's actually restrict the range of the coefficients to be
+          $\mathcal{P}_n([-50, 50])$. Assign a constant prior over the interval $I = [-50, 50]$, so the
+          prior of choosing any coefficient is $1/101 \equiv 1/W$. Now, consider the number of models
+          that fit the five data points above: there is only one linear model, but there are three
+          quintic models. You can see the latter fact by noting that
+          $$g_t(n) = 4n - 7 + t\,(n^5 - 10n^4 + 35n^3 - 50n^2 + 24n),$$
+          satisfies the data above for $t \in \{-1, 0, 1\}$. So, the ratio of the update factors for
+          the models is
+          $$\frac{P(D \mid F)}{P(D \mid G)} = \frac{1/W^2}{3/W^6} = \frac{W^4}{3} = \frac{101^4}{3} \approx 3.5 \times 10^7.$$
+          So the simpler, linear theory is favored $35$ million to $1$ compared to the quintic.
+        </p>
+        <p>
+          In general, the reason this sort of effect occurs is because you have to spread out your
+          probability over the data you're given, and so spreading out over a smaller set of data means
+          that the predictions are more rigid. Bayesians don't assign zero credence to anything but a
+          logical contradiction, so really this just means that the areas that have almost zero
+          probability are much larger in a simpler theory.
+        </p>
+        <p>[add picture of probability field concentrated at a point.]</p>
+
+        <h4>Kolmogorov complexity and Solomonoff induction</h4>
+
+        <p><a class="back-link" href="../index.html">Back to Home</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <p>Will Lancer</p>
+        <p><a href="../index.html">Back to Home</a></p>
+      </div>
+    </footer>
+
+    <script src="../theme.js"></script>
+    <script src="../enhance.js" defer></script>
+      <script src="../night.js?v=2" defer></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js"
+      onload="renderMathInElement(document.querySelector('.article'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+  </body>
+</html>
